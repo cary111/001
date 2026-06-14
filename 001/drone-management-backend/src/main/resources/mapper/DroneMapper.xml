@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    MyBatis SQL 映射文件
+    namespace: 对应 Mapper 接口的完全限定名
+    作用: 定义 SQL 语句，将接口方法与 SQL 关联
+-->
+<mapper namespace="com.drone.mapper.DroneMapper">
+
+    <!--
+        结果映射配置
+        id: 映射的唯一标识，供 <select> 等标签引用
+        type: 映射的目标类型（Java 实体类）
+    -->
+    <resultMap id="BaseResultMap" type="com.drone.model.Drone">
+        <!--
+            映射规则:
+            column: 数据库表字段名
+            property: Java 实体类属性名
+            <id>: 主键字段（用于标识唯一性，优化缓存）
+            <result>: 普通字段映射
+        -->
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="model" property="model"/>
+        <result column="type" property="type"/>
+        <!-- 数据库使用下划线命名，Java 使用驼峰命名 -->
+        <result column="max_altitude" property="maxAltitude"/>
+        <result column="max_speed" property="maxSpeed"/>
+        <result column="flight_time" property="flightTime"/>
+        <result column="payload_capacity" property="payloadCapacity"/>
+        <result column="control_range" property="controlRange"/>
+        <result column="battery_capacity" property="batteryCapacity"/>
+        <result column="weight" property="weight"/>
+        <result column="ai_description" property="aiDescription"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!--
+        SQL 片段：定义可复用的字段列表
+        作用：避免重复编写字段名，提高代码可维护性
+    -->
+    <sql id="BaseColumns">
+        id, name, model, type, max_altitude, max_speed, flight_time,
+        payload_capacity, control_range, battery_capacity, weight,
+        ai_description, status, create_time, update_time
+    </sql>
+
+    <!--
+        根据 ID 查询单条记录
+        resultMap: 使用上面定义的结果映射
+    -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM drone
+        WHERE id = #{id}
+    </select>
+
+    <!--
+        条件查询列表
+        支持动态 SQL：
+        - <where>: 自动处理 WHERE 关键字（仅当有条件时添加）
+        - <if>: 条件判断，为 true 时拼接 SQL 片段
+    -->
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM drone
+        <where>
+            <!-- 名称模糊搜索（使用 || 连接字符串，兼容 SQLite） -->
+            <if test="name != null and name != ''">
+                AND name LIKE '%' || #{name} || '%'
+            </if>
+            <!-- 型号模糊搜索 -->
+            <if test="model != null and model != ''">
+                AND model LIKE '%' || #{model} || '%'
+            </if>
+            <!-- 类型精确匹配 -->
+            <if test="type != null and type != ''">
+                AND type = #{type}
+            </if>
+            <!-- 状态筛选（支持数字 0 和 1） -->
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        <!-- 按创建时间倒序排列（最新的在前） -->
+        ORDER BY create_time DESC
+    </select>
+
+    <!--
+        插入新记录
+        useGeneratedKeys: 启用自增主键
+        keyProperty: 将自增的主键值映射到 Java 对象的哪个属性
+    -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone (
+            name, model, type, max_altitude, max_speed, flight_time,
+            payload_capacity, control_range, battery_capacity, weight,
+            ai_description, status, create_time, update_time
+        ) VALUES (
+            #{name}, #{model}, #{type}, #{maxAltitude}, #{maxSpeed}, #{flightTime},
+            #{payloadCapacity}, #{controlRange}, #{batteryCapacity}, #{weight},
+            #{aiDescription}, #{status}, #{createTime}, #{updateTime}
+        )
+    </insert>
+
+    <!--
+        根据 ID 更新记录
+        <set>: 自动处理 SET 关键字，移除多余的逗号
+        <if>: 只有属性不为 null 时才更新该字段
+    -->
+    <update id="updateById">
+        UPDATE drone
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="maxAltitude != null">max_altitude = #{maxAltitude},</if>
+            <if test="maxSpeed != null">max_speed = #{maxSpeed},</if>
+            <if test="flightTime != null">flight_time = #{flightTime},</if>
+            <if test="payloadCapacity != null">payload_capacity = #{payloadCapacity},</if>
+            <if test="controlRange != null">control_range = #{controlRange},</if>
+            <if test="batteryCapacity != null">battery_capacity = #{batteryCapacity},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="aiDescription != null">ai_description = #{aiDescription},</if>
+            <if test="status != null">status = #{status},</if>
+            <!-- 更新时间戳总是更新 -->
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 删除记录 -->
+    <delete id="deleteById">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,16 @@
+com\drone\config\SwaggerConfig.class
+com\drone\service\DroneService.class
+com\drone\mapper\DroneMapper.class
+com\drone\ai\AiDroneAttributeGenerator.class
+com\drone\config\ShiroConfig.class
+com\drone\config\WebConfig.class
+com\drone\config\LocalDateTimeTypeHandler.class
+com\drone\controller\DroneController.class
+com\drone\interceptor\LoggingInterceptor.class
+com\drone\common\PageResult.class
+com\drone\service\impl\DroneServiceImpl.class
+com\drone\model\Drone.class
+com\drone\common\GlobalExceptionHandler.class
+com\drone\DroneApplication.class
+com\drone\common\Result.class
+com\drone\dto\DroneDTO.class

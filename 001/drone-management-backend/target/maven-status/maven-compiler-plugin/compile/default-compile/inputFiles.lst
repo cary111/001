@@ -1,0 +1,16 @@
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\DroneApplication.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\interceptor\LoggingInterceptor.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\mapper\DroneMapper.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\model\Drone.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\common\Result.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\config\SwaggerConfig.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\dto\DroneDTO.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\service\impl\DroneServiceImpl.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\config\LocalDateTimeTypeHandler.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\common\GlobalExceptionHandler.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\config\WebConfig.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\service\DroneService.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\config\ShiroConfig.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\controller\DroneController.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\ai\AiDroneAttributeGenerator.java
+C:\Users\chen\Desktop\001\001\drone-management-backend\src\main\java\com\drone\common\PageResult.java
